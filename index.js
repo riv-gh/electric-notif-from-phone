@@ -13,8 +13,8 @@ const CHAT_ID = process.env.CHAT_ID;
 const execAsync = promisify(exec);
 
 
-// const batteryStatusCommand = "termux-battery-status";
-const batteryStatusCommand = "./termux-battery-status_mock.sh";
+const batteryStatusCommand = "termux-battery-status";
+// const batteryStatusCommand = "./termux-battery-status_mock.sh";
 
 let lastPlugged = null;
 
@@ -88,5 +88,5 @@ async function checkBattery() {
 }
 
 // Проверяем каждые 15 секунд
-// setInterval(checkBattery, 15000);
+setInterval(checkBattery, 15000);
 checkBattery();
